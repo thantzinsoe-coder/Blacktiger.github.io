@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material_Stock_Checking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="Main">
+        <h2>Material Stock Balance Checking</h2>
+        <p>Upload your FPN.</p>
+        <div style="margin-top: 10px; display: flex; flex-direction: row; align-items: stretch; width: 100%; min-height: 48px;">
+                <div style="flex: 1; display: flex; align-items: center;">
+                <button id="addBtn" style="margin-right: 10px;">Check</button>
+                <button id="refreshBtn" onclick="refreshAllFpnDisplays()">Refresh FPN</button>
+                <button id="clearFpnBtn" onclick="clearFpnOutputs()" style="margin-left:8px;">Clear FPNs</button>
+            </div>
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+                    <span style="font-size: 1.5em; font-weight: bold; color: #333;">Stock</span>
+                    <div style="margin-top:10px; display:flex; align-items:center; gap:8px;">
+                        <input type="file" id="stockFile" accept=".xlsx, .xls" />
+                        <button onclick="readStockFile()">Choose Stock File</button>
+                        <button onclick="refreshStockDisplay()">Refresh Stock</button>
+                        <button onclick="clearStockOutput()" style="margin-left:8px;">Clear Stock</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="ExcelSection" style="display: flex; justify-content: flex-start; align-items: flex-start; margin-top: 30px;">
+    <div style="display: flex; flex-direction: column; gap: 30px;">
+        <!-- Generate 30 file inputs and buttons -->
+        <!-- FPN1 -->
+        <label style="font-weight:bold;">Choose FPN1 BOM
+            <input type="number" id="counter1" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile1" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(1)">Upload & Read Excel</button>
+        </label>
+        <!-- FPN2-FPN30 -->
+        <!-- The rest are generated similarly -->
+        <label style="font-weight:bold;">Choose FPN2 BOM
+            <input type="number" id="counter2" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile2" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(2)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN3 BOM
+            <input type="number" id="counter3" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile3" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(3)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN4 BOM
+            <input type="number" id="counter4" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile4" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(4)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN5 BOM
+            <input type="number" id="counter5" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile5" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(5)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN6 BOM
+            <input type="number" id="counter6" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile6" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(6)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN7 BOM
+            <input type="number" id="counter7" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile7" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(7)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN8 BOM
+            <input type="number" id="counter8" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile8" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(8)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN9 BOM
+            <input type="number" id="counter9" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile9" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(9)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN10 BOM
+            <input type="number" id="counter10" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile10" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(10)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN11 BOM
+            <input type="number" id="counter11" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile11" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(11)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN12 BOM
+            <input type="number" id="counter12" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile12" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(12)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN13 BOM
+            <input type="number" id="counter13" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile13" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(13)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN14 BOM
+            <input type="number" id="counter14" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile14" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(14)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN15 BOM
+            <input type="number" id="counter15" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile15" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(15)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN16 BOM
+            <input type="number" id="counter16" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile16" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(16)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN17 BOM
+            <input type="number" id="counter17" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile17" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(17)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN18 BOM
+            <input type="number" id="counter18" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile18" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(18)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN19 BOM
+            <input type="number" id="counter19" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile19" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(19)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN20 BOM
+            <input type="number" id="counter20" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile20" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(20)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN21 BOM
+            <input type="number" id="counter21" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile21" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(21)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN22 BOM
+            <input type="number" id="counter22" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile22" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(22)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN23 BOM
+            <input type="number" id="counter23" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile23" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(23)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN24 BOM
+            <input type="number" id="counter24" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile24" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(24)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN25 BOM
+            <input type="number" id="counter25" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile25" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(25)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN26 BOM
+            <input type="number" id="counter26" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile26" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(26)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN27 BOM
+            <input type="number" id="counter27" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile27" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(27)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN28 BOM
+            <input type="number" id="counter28" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile28" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(28)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN29 BOM
+            <input type="number" id="counter29" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile29" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(29)">Upload & Read Excel</button>
+        </label>
+        <label style="font-weight:bold;">Choose FPN30 BOM
+            <input type="number" id="counter30" min="0" placeholder="Key number" style="width:80px; margin-left:10px;" />
+            <input type="file" id="excelFile30" accept=".xlsx, .xls" style="display:inline-block; margin-left:10px;" />
+            <button onclick="readExcel(30)">Upload & Read Excel</button>
+        </label>
+    </div>
+    <div id="excelTableContainer" style="margin-left: 30px; min-width: 300px;"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
